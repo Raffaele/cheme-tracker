@@ -134,5 +134,26 @@ export default {
 	settings_cycle_saved: 'Date mise à jour',
 	settings_cycle_length_title: 'Durée du cycle',
 	settings_cycle_length_description: 'Choisissez le nombre de jours du cycle. La phase 4 s\'étend jusqu\'à la fin du cycle.',
-	cycle_length_days_suffix: 'jours'
+	cycle_length_days_suffix: 'jours',
+
+	// Weight
+	settings_weight_title: 'Jours de pesée',
+	settings_weight_description: 'Choisissez les jours de la semaine où vous souhaitez un rappel pour enregistrer votre poids.',
+	weight_alert_title: 'Poids à enregistrer',
+	weight_alert_msg: "C'est votre jour de pesée : enregistrez votre poids.",
+	weight_modal_title: 'Enregistrer le poids',
+	weight_date_label: 'Date',
+	weight_value_label: 'Poids (kg)',
+	weight_save: 'Enregistrer',
+	weight_cancel: 'Annuler',
+	weight_add: '+ Ajouter',
+	weight_empty: 'Aucun poids enregistré',
+	weight_remove_aria: 'Supprimer le poids',
+	weight_edit_aria: 'Modifier le poids',
+	weight_remove_confirm_title: 'Supprimer ce poids ?',
+	weight_remove_confirm_desc: 'Vous êtes sur le point de supprimer la pesée de {kg} kg du {date}. Cette action est irréversible.',
+	weight_remove_confirm: 'Supprimer',
+	weight_remove_cancel: 'Annuler',
+	history_tab_daily: 'Quotidien',
+	history_tab_weight: 'Poids'
 } as const;

@@ -134,5 +134,26 @@ export default {
 	settings_cycle_saved: 'Date updated',
 	settings_cycle_length_title: 'Cycle length',
 	settings_cycle_length_description: 'Choose how many days the cycle lasts. Phase 4 extends until the end of the cycle.',
-	cycle_length_days_suffix: 'days'
+	cycle_length_days_suffix: 'days',
+
+	// Weight
+	settings_weight_title: 'Weigh-in days',
+	settings_weight_description: 'Choose which days of the week you want a reminder to log your weight.',
+	weight_alert_title: 'Weight to log',
+	weight_alert_msg: "It's your weigh-in day: log your weight.",
+	weight_modal_title: 'Log your weight',
+	weight_date_label: 'Date',
+	weight_value_label: 'Weight (kg)',
+	weight_save: 'Save',
+	weight_cancel: 'Cancel',
+	weight_add: '+ Add',
+	weight_empty: 'No weight logged',
+	weight_remove_aria: 'Remove weight',
+	weight_edit_aria: 'Edit weight',
+	weight_remove_confirm_title: 'Remove this weight?',
+	weight_remove_confirm_desc: 'You are about to remove the {kg} kg entry from {date}. This action cannot be undone.',
+	weight_remove_confirm: 'Remove',
+	weight_remove_cancel: 'Cancel',
+	history_tab_daily: 'Daily',
+	history_tab_weight: 'Weight'
 } as const;

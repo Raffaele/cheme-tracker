@@ -68,7 +68,9 @@ function loadData(): TrackerData {
 		activeWaterButtons: DEFAULT_WATER_BUTTONS,
 		waterGoalMl: DEFAULT_WATER_GOAL_ML,
 		foods: [],
-		medicines: []
+		medicines: [],
+		weighDays: [],
+		weights: {}
 	});
 
 	if (typeof localStorage === 'undefined') return empty();
@@ -83,6 +85,8 @@ function loadData(): TrackerData {
 		if (!parsed.waterGoalMl) parsed.waterGoalMl = DEFAULT_WATER_GOAL_ML;
 		if (!parsed.foods) parsed.foods = [];
 		if (!parsed.medicines) parsed.medicines = [];
+		if (!parsed.weighDays) parsed.weighDays = [];
+		if (!parsed.weights) parsed.weights = {};
 		return parsed;
 	} catch {
 		return empty();
@@ -301,6 +305,41 @@ function createTracker() {
 		saveData(data);
 	}
 
+	const showWeightAlert = $derived((): boolean => {
+		return data.weighDays.includes(todayWeekday()) && !(todayString in data.weights);
+	});
+
+	const weightEntries = $derived((): { date: string; kg: number }[] => {
+		return Object.entries(data.weights)
+			.map(([date, kg]) => ({ date, kg }))
+			.sort((a, b) => b.date.localeCompare(a.date));
+	});
+
+	const lastWeight = $derived((): number | undefined => weightEntries()[0]?.kg);
+
+	function toggleWeighDay(day: number): void {
+		data.weighDays = data.weighDays.includes(day)
+			? data.weighDays.filter((d) => d !== day)
+			: [...data.weighDays, day].sort();
+		saveData(data);
+	}
+
+	function getWeightForDate(date: string): number | undefined {
+		return data.weights[date];
+	}
+
+	function setWeight(date: string, kg: number): void {
+		data.weights = { ...data.weights, [date]: kg };
+		saveData(data);
+	}
+
+	function removeWeight(date: string): void {
+		const updated = { ...data.weights };
+		delete updated[date];
+		data.weights = updated;
+		saveData(data);
+	}
+
 	return {
 		get cycleStartDate() {
 			return data.cycleStartDate;
@@ -373,7 +412,23 @@ function createTracker() {
 		},
 		addMedicine,
 		removeMedicine,
-		takeMedicine
+		takeMedicine,
+		get weighDays() {
+			return data.weighDays;
+		},
+		toggleWeighDay,
+		get showWeightAlert() {
+			return showWeightAlert();
+		},
+		get weightEntries() {
+			return weightEntries();
+		},
+		get lastWeight() {
+			return lastWeight();
+		},
+		getWeightForDate,
+		setWeight,
+		removeWeight
 	};
 }
 

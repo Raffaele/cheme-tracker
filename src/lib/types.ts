@@ -49,6 +49,8 @@ export interface TrackerData {
 	waterGoalMl: number;
 	foods: FoodItem[];
 	medicines: Medicine[];
+	weighDays: number[]; // 0=Mon…6=Sun
+	weights: Record<string, number>; // date (YYYY-MM-DD) → kg
 }
 
 export type CyclePhase = 1 | 2 | 3 | 4;

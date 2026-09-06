@@ -134,5 +134,26 @@ export default {
 	settings_cycle_saved: 'Datum aktualisiert',
 	settings_cycle_length_title: 'Zyklusdauer',
 	settings_cycle_length_description: 'Wählen Sie, wie viele Tage der Zyklus dauert. Phase 4 erstreckt sich bis zum Ende des Zyklus.',
-	cycle_length_days_suffix: 'Tage'
+	cycle_length_days_suffix: 'Tage',
+
+	// Weight
+	settings_weight_title: 'Wiegetage',
+	settings_weight_description: 'Wähle, an welchen Wochentagen du an das Gewichtserfassen erinnert werden möchtest.',
+	weight_alert_title: 'Gewicht erfassen',
+	weight_alert_msg: 'Heute ist dein Wiegetag: erfasse dein Gewicht.',
+	weight_modal_title: 'Gewicht erfassen',
+	weight_date_label: 'Datum',
+	weight_value_label: 'Gewicht (kg)',
+	weight_save: 'Speichern',
+	weight_cancel: 'Abbrechen',
+	weight_add: '+ Hinzufügen',
+	weight_empty: 'Kein Gewicht erfasst',
+	weight_remove_aria: 'Gewicht entfernen',
+	weight_edit_aria: 'Gewicht bearbeiten',
+	weight_remove_confirm_title: 'Dieses Gewicht entfernen?',
+	weight_remove_confirm_desc: 'Du bist dabei, den Eintrag von {kg} kg vom {date} zu entfernen. Diese Aktion kann nicht rückgängig gemacht werden.',
+	weight_remove_confirm: 'Entfernen',
+	weight_remove_cancel: 'Abbrechen',
+	history_tab_daily: 'Täglich',
+	history_tab_weight: 'Gewicht'
 } as const;

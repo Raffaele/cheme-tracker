@@ -1,8 +1,11 @@
 <script lang="ts">
 	import { tracker } from '$lib/tracker.svelte.js';
 	import { i18n } from '$lib/i18n.svelte.js';
+	import WeightEntryModal from './WeightEntryModal.svelte';
 
 	let { onNavigateFoods }: { onNavigateFoods?: () => void } = $props();
+
+	let showWeightModal = $state(false);
 
 	// Reactive clock — updates every minute for medicine alerts
 	let nowMinutes = $state(getNowMinutes());
@@ -183,6 +186,22 @@
 					<li class="text-sm {isExpired ? 'line-through text-amber-500' : 'text-amber-700'}">· {food.name}</li>
 				{/each}
 			</ul>
+		</div>
+	</button>
+{/if}
+
+<!-- Weight alert -->
+{#if tracker.showWeightAlert}
+	<button
+		type="button"
+		onclick={() => (showWeightModal = true)}
+		class="w-full rounded-2xl border border-teal-200 bg-teal-50 p-4 flex items-start gap-3 text-left hover:bg-teal-100 transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2"
+		aria-label={i18n.t('weight_alert_title')}
+	>
+		<span aria-hidden="true" class="text-xl shrink-0">⚖️</span>
+		<div role="alert" class="min-w-0">
+			<p class="text-sm font-semibold text-teal-800">{i18n.t('weight_alert_title')}</p>
+			<p class="mt-0.5 text-sm text-teal-700">{i18n.t('weight_alert_msg')}</p>
 		</div>
 	</button>
 {/if}
@@ -510,3 +529,15 @@
 		{/if}
 	</div>
 </div>
+
+{#if showWeightModal}
+	<WeightEntryModal
+		date={tracker.todayLog.date}
+		initialValue={tracker.getWeightForDate(tracker.todayLog.date) ?? tracker.lastWeight}
+		onSave={(date, kg) => {
+			tracker.setWeight(date, kg);
+			showWeightModal = false;
+		}}
+		onCancel={() => (showWeightModal = false)}
+	/>
+{/if}

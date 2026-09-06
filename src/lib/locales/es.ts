@@ -134,5 +134,26 @@ export default {
 	settings_cycle_saved: 'Fecha actualizada',
 	settings_cycle_length_title: 'Duración del ciclo',
 	settings_cycle_length_description: 'Elige cuántos días dura el ciclo. La fase 4 se extiende hasta el final del ciclo.',
-	cycle_length_days_suffix: 'días'
+	cycle_length_days_suffix: 'días',
+
+	// Weight
+	settings_weight_title: 'Días de pesaje',
+	settings_weight_description: 'Elige en qué días de la semana quieres un recordatorio para registrar tu peso.',
+	weight_alert_title: 'Peso por registrar',
+	weight_alert_msg: 'Hoy es tu día de pesaje: registra tu peso.',
+	weight_modal_title: 'Registrar el peso',
+	weight_date_label: 'Fecha',
+	weight_value_label: 'Peso (kg)',
+	weight_save: 'Guardar',
+	weight_cancel: 'Cancelar',
+	weight_add: '+ Añadir',
+	weight_empty: 'Ningún peso registrado',
+	weight_remove_aria: 'Eliminar peso',
+	weight_edit_aria: 'Editar peso',
+	weight_remove_confirm_title: '¿Eliminar este peso?',
+	weight_remove_confirm_desc: 'Estás a punto de eliminar el registro de {kg} kg del {date}. Esta acción no se puede deshacer.',
+	weight_remove_confirm: 'Eliminar',
+	weight_remove_cancel: 'Cancelar',
+	history_tab_daily: 'Diario',
+	history_tab_weight: 'Peso'
 } as const;
