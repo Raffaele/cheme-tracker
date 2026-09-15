@@ -70,7 +70,8 @@ function loadData(): TrackerData {
 		foods: [],
 		medicines: [],
 		weighDays: [],
-		weights: {}
+		weights: {},
+		trackedFoods: []
 	});
 
 	if (typeof localStorage === 'undefined') return empty();
@@ -87,6 +88,7 @@ function loadData(): TrackerData {
 		if (!parsed.medicines) parsed.medicines = [];
 		if (!parsed.weighDays) parsed.weighDays = [];
 		if (!parsed.weights) parsed.weights = {};
+		if (!parsed.trackedFoods) parsed.trackedFoods = [];
 		return parsed;
 	} catch {
 		return empty();
@@ -340,6 +342,16 @@ function createTracker() {
 		saveData(data);
 	}
 
+	function addTrackedFood(name: string): void {
+		data.trackedFoods = [...data.trackedFoods, { id: crypto.randomUUID(), name }];
+		saveData(data);
+	}
+
+	function removeTrackedFood(id: string): void {
+		data.trackedFoods = data.trackedFoods.filter((f) => f.id !== id);
+		saveData(data);
+	}
+
 	return {
 		get cycleStartDate() {
 			return data.cycleStartDate;
@@ -428,7 +440,12 @@ function createTracker() {
 		},
 		getWeightForDate,
 		setWeight,
-		removeWeight
+		removeWeight,
+		get trackedFoods() {
+			return data.trackedFoods;
+		},
+		addTrackedFood,
+		removeTrackedFood
 	};
 }
 

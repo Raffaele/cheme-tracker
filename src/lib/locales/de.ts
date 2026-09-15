@@ -155,5 +155,19 @@ export default {
 	weight_remove_confirm: 'Entfernen',
 	weight_remove_cancel: 'Abbrechen',
 	history_tab_daily: 'Täglich',
-	history_tab_weight: 'Gewicht'
+	history_tab_weight: 'Gewicht',
+
+	// Tracked foods (settings)
+	settings_tracked_foods_title: 'Zu verfolgende Lebensmittel',
+	settings_tracked_foods_description: 'Füge die Lebensmittel hinzu, deren wöchentlichen Verzehr du überwachen möchtest.',
+	settings_tracked_foods_add: '+ Hinzufügen',
+	settings_tracked_foods_cancel: 'Abbrechen',
+	settings_tracked_foods_name_input: 'Name des Lebensmittels',
+	settings_tracked_foods_save: 'Lebensmittel hinzufügen',
+	settings_tracked_foods_empty: 'Kein Lebensmittel zum Verfolgen',
+	settings_tracked_foods_remove_aria: 'Verfolgtes Lebensmittel entfernen',
+	settings_tracked_foods_remove_confirm_title: 'Dieses Lebensmittel aus der Liste entfernen?',
+	settings_tracked_foods_remove_confirm_desc: 'Du bist dabei, „{name}" aus der Liste der verfolgten Lebensmittel zu entfernen. Diese Aktion kann nicht rückgängig gemacht werden.',
+	settings_tracked_foods_remove_confirm: 'Entfernen',
+	settings_tracked_foods_remove_cancel: 'Abbrechen'
 } as const;

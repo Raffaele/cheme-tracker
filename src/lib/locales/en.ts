@@ -155,5 +155,19 @@ export default {
 	weight_remove_confirm: 'Remove',
 	weight_remove_cancel: 'Cancel',
 	history_tab_daily: 'Daily',
-	history_tab_weight: 'Weight'
+	history_tab_weight: 'Weight',
+
+	// Tracked foods (settings)
+	settings_tracked_foods_title: 'Foods to track',
+	settings_tracked_foods_description: 'Add the foods whose weekly consumption you want to monitor.',
+	settings_tracked_foods_add: '+ Add',
+	settings_tracked_foods_cancel: 'Cancel',
+	settings_tracked_foods_name_input: 'Food name',
+	settings_tracked_foods_save: 'Add food',
+	settings_tracked_foods_empty: 'No food to track',
+	settings_tracked_foods_remove_aria: 'Remove tracked food',
+	settings_tracked_foods_remove_confirm_title: 'Remove this food from the list?',
+	settings_tracked_foods_remove_confirm_desc: 'You are about to remove "{name}" from the tracked foods list. This action cannot be undone.',
+	settings_tracked_foods_remove_confirm: 'Remove',
+	settings_tracked_foods_remove_cancel: 'Cancel'
 } as const;

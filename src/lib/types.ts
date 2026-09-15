@@ -28,6 +28,11 @@ export interface FoodItem {
 	consumeBy: string; // YYYY-MM-DD
 }
 
+export interface TrackedFood {
+	id: string;
+	name: string;
+}
+
 // days: 'everyday' | number[] where 0=Mon…6=Sun
 export interface Medicine {
 	id: string;
@@ -51,6 +56,7 @@ export interface TrackerData {
 	medicines: Medicine[];
 	weighDays: number[]; // 0=Mon…6=Sun
 	weights: Record<string, number>; // date (YYYY-MM-DD) → kg
+	trackedFoods: TrackedFood[];
 }
 
 export type CyclePhase = 1 | 2 | 3 | 4;

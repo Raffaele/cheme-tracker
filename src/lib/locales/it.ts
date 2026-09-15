@@ -166,5 +166,19 @@ export default {
 	weight_remove_confirm: 'Rimuovi',
 	weight_remove_cancel: 'Annulla',
 	history_tab_daily: 'Giornaliero',
-	history_tab_weight: 'Peso'
+	history_tab_weight: 'Peso',
+
+	// Tracked foods (settings)
+	settings_tracked_foods_title: 'Cibi da tracciare',
+	settings_tracked_foods_description: 'Aggiungi i cibi di cui vuoi monitorare il consumo settimanale.',
+	settings_tracked_foods_add: '+ Aggiungi',
+	settings_tracked_foods_cancel: 'Annulla',
+	settings_tracked_foods_name_input: 'Nome del cibo',
+	settings_tracked_foods_save: 'Aggiungi cibo',
+	settings_tracked_foods_empty: 'Nessun cibo da tracciare',
+	settings_tracked_foods_remove_aria: 'Rimuovi cibo da tracciare',
+	settings_tracked_foods_remove_confirm_title: 'Rimuovere questo cibo dalla lista?',
+	settings_tracked_foods_remove_confirm_desc: 'Stai per rimuovere "{name}" dall\'elenco dei cibi tracciati. L\'azione non può essere annullata.',
+	settings_tracked_foods_remove_confirm: 'Rimuovi',
+	settings_tracked_foods_remove_cancel: 'Annulla'
 } as const;
