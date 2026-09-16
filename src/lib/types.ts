@@ -57,6 +57,7 @@ export interface TrackerData {
 	weighDays: number[]; // 0=Mon…6=Sun
 	weights: Record<string, number>; // date (YYYY-MM-DD) → kg
 	trackedFoods: TrackedFood[];
+	foodConsumptionLog: Record<string, string[]>; // date (YYYY-MM-DD) → tracked food ids eaten that day
 }
 
 export type CyclePhase = 1 | 2 | 3 | 4;

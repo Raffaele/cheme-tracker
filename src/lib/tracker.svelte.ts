@@ -71,7 +71,8 @@ function loadData(): TrackerData {
 		medicines: [],
 		weighDays: [],
 		weights: {},
-		trackedFoods: []
+		trackedFoods: [],
+		foodConsumptionLog: {}
 	});
 
 	if (typeof localStorage === 'undefined') return empty();
@@ -89,6 +90,7 @@ function loadData(): TrackerData {
 		if (!parsed.weighDays) parsed.weighDays = [];
 		if (!parsed.weights) parsed.weights = {};
 		if (!parsed.trackedFoods) parsed.trackedFoods = [];
+		if (!parsed.foodConsumptionLog) parsed.foodConsumptionLog = {};
 		return parsed;
 	} catch {
 		return empty();
@@ -177,6 +179,22 @@ function createTracker() {
 
 	const foodsDueToday = $derived((): FoodItem[] => {
 		return data.foods.filter((f) => f.consumeBy <= todayString);
+	});
+
+	const recentFoodConsumption = $derived((): { date: string; foods: string[] }[] => {
+		const todayMs = new Date(todayString).getTime();
+		const msPerDay = 1000 * 60 * 60 * 24;
+		const result: { date: string; foods: string[] }[] = [];
+		for (let i = 0; i < 10; i++) {
+			const dateStr = toDateString(new Date(todayMs - i * msPerDay));
+			const foodIds = data.foodConsumptionLog[dateStr] ?? [];
+			if (foodIds.length === 0) continue;
+			const names = foodIds
+				.map((id) => data.trackedFoods.find((f) => f.id === id)?.name)
+				.filter((name): name is string => !!name);
+			if (names.length > 0) result.push({ date: dateStr, foods: names });
+		}
+		return result;
 	});
 
 	const daysSinceLastBowelMovement = $derived((): number | null => {
@@ -352,6 +370,15 @@ function createTracker() {
 		saveData(data);
 	}
 
+	function getFoodConsumptionLog(date: string): string[] {
+		return data.foodConsumptionLog[date] ?? [];
+	}
+
+	function setFoodConsumptionLog(date: string, foodIds: string[]): void {
+		data.foodConsumptionLog = { ...data.foodConsumptionLog, [date]: foodIds };
+		saveData(data);
+	}
+
 	return {
 		get cycleStartDate() {
 			return data.cycleStartDate;
@@ -445,7 +472,12 @@ function createTracker() {
 			return data.trackedFoods;
 		},
 		addTrackedFood,
-		removeTrackedFood
+		removeTrackedFood,
+		getFoodConsumptionLog,
+		setFoodConsumptionLog,
+		get recentFoodConsumption() {
+			return recentFoodConsumption();
+		}
 	};
 }
 
