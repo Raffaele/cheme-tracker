@@ -21,11 +21,11 @@
 		};
 	}
 
-	let showFoodLogModal = $state(false);
+	let logModalDate = $state<string | null>(null);
 
 	function saveFoodLog(date: string, foodIds: string[]) {
 		tracker.setFoodConsumptionLog(date, foodIds);
-		showFoodLogModal = false;
+		logModalDate = null;
 	}
 
 	let showFoodForm = $state(false);
@@ -169,7 +169,7 @@
 	<div class="rounded-2xl bg-white p-6 shadow-sm border border-slate-200">
 		<button
 			type="button"
-			onclick={() => (showFoodLogModal = true)}
+			onclick={() => (logModalDate = todayDateString())}
 			class="w-full rounded-xl bg-blue-600 px-4 py-3 text-sm font-medium text-white hover:bg-blue-700 transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 min-h-[44px]"
 		>
 			{i18n.t('food_log_button')}
@@ -181,13 +181,17 @@
 			{:else}
 				{#each tracker.recentFoodConsumption as entry (entry.date)}
 					{@const dateInfo = formatLogDate(entry.date)}
-					<div class="flex items-start gap-3 rounded-xl bg-slate-50 px-3 py-2.5">
+					<button
+						type="button"
+						onclick={() => (logModalDate = entry.date)}
+						class="flex w-full items-start gap-3 rounded-xl bg-slate-50 px-3 py-2.5 text-left hover:bg-slate-100 transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1"
+					>
 						<div class="w-16 shrink-0">
 							<p class="text-xs font-medium capitalize text-slate-700">{dateInfo.weekday}</p>
 							<p class="text-xs text-slate-600">{dateInfo.day}</p>
 						</div>
 						<p class="flex-1 text-sm text-slate-800">{entry.foods.join(', ')}</p>
-					</div>
+					</button>
 				{/each}
 			{/if}
 		</div>
@@ -205,12 +209,12 @@
 	/>
 {/if}
 
-{#if showFoodLogModal}
+{#if logModalDate}
 	<FoodConsumptionModal
-		date={todayDateString()}
+		date={logModalDate}
 		foods={tracker.trackedFoods}
-		initialSelectedIds={tracker.getFoodConsumptionLog(todayDateString())}
+		initialSelectedIds={tracker.getFoodConsumptionLog(logModalDate)}
 		onSave={saveFoodLog}
-		onCancel={() => (showFoodLogModal = false)}
+		onCancel={() => (logModalDate = null)}
 	/>
 {/if}
