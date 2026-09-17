@@ -4,6 +4,7 @@
 	import type { FoodItem } from '$lib/types.js';
 	import ConfirmDialog from './ConfirmDialog.svelte';
 	import FoodConsumptionModal from './FoodConsumptionModal.svelte';
+	import FoodSummaryModal from './FoodSummaryModal.svelte';
 
 	type FoodSubTab = 'consume' | 'history';
 	let activeSubTab = $state<FoodSubTab>('consume');
@@ -22,6 +23,7 @@
 	}
 
 	let logModalDate = $state<string | null>(null);
+	let showSummaryModal = $state(false);
 
 	function saveFoodLog(date: string, foodIds: string[]) {
 		tracker.setFoodConsumptionLog(date, foodIds);
@@ -167,13 +169,22 @@
 	</div>
 {:else}
 	<div class="rounded-2xl bg-white p-6 shadow-sm border border-slate-200">
-		<button
-			type="button"
-			onclick={() => (logModalDate = todayDateString())}
-			class="w-full rounded-xl bg-blue-600 px-4 py-3 text-sm font-medium text-white hover:bg-blue-700 transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 min-h-[44px]"
-		>
-			{i18n.t('food_log_button')}
-		</button>
+		<div class="flex gap-3">
+			<button
+				type="button"
+				onclick={() => (logModalDate = todayDateString())}
+				class="flex-1 rounded-xl bg-blue-600 px-4 py-3 text-sm font-medium text-white hover:bg-blue-700 transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 min-h-[44px]"
+			>
+				{i18n.t('food_log_button')}
+			</button>
+			<button
+				type="button"
+				onclick={() => (showSummaryModal = true)}
+				class="flex-1 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-medium text-slate-700 hover:bg-slate-50 transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 min-h-[44px]"
+			>
+				{i18n.t('food_summary_button')}
+			</button>
+		</div>
 
 		<div class="mt-4 space-y-2" aria-live="polite">
 			{#if tracker.recentFoodConsumption.length === 0}
@@ -217,4 +228,8 @@
 		onSave={saveFoodLog}
 		onCancel={() => (logModalDate = null)}
 	/>
+{/if}
+
+{#if showSummaryModal}
+	<FoodSummaryModal summary={tracker.foodSummary} onClose={() => (showSummaryModal = false)} />
 {/if}

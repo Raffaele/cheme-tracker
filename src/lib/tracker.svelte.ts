@@ -8,7 +8,8 @@ import type {
 	WaterButton,
 	WaterButtonId,
 	FoodItem,
-	Medicine
+	Medicine,
+	FoodSummaryEntry
 } from './types.js';
 import { i18n } from './i18n.svelte.js';
 
@@ -195,6 +196,27 @@ function createTracker() {
 			if (names.length > 0) result.push({ date: dateStr, foods: names });
 		}
 		return result;
+	});
+
+	const foodSummary = $derived((): FoodSummaryEntry[] => {
+		const todayMs = new Date(todayString).getTime();
+		const msPerDay = 1000 * 60 * 60 * 24;
+		return data.trackedFoods.map((food) => {
+			let countLast7Days = 0;
+			for (let i = 0; i < 7; i++) {
+				const dateStr = toDateString(new Date(todayMs - i * msPerDay));
+				if ((data.foodConsumptionLog[dateStr] ?? []).includes(food.id)) countLast7Days++;
+			}
+			let daysSinceLastEaten: number | null = null;
+			for (let i = 0; i <= 365; i++) {
+				const dateStr = toDateString(new Date(todayMs - i * msPerDay));
+				if ((data.foodConsumptionLog[dateStr] ?? []).includes(food.id)) {
+					daysSinceLastEaten = i;
+					break;
+				}
+			}
+			return { id: food.id, name: food.name, countLast7Days, daysSinceLastEaten };
+		});
 	});
 
 	const daysSinceLastBowelMovement = $derived((): number | null => {
@@ -477,6 +499,9 @@ function createTracker() {
 		setFoodConsumptionLog,
 		get recentFoodConsumption() {
 			return recentFoodConsumption();
+		},
+		get foodSummary() {
+			return foodSummary();
 		}
 	};
 }

@@ -33,6 +33,13 @@ export interface TrackedFood {
 	name: string;
 }
 
+export interface FoodSummaryEntry {
+	id: string;
+	name: string;
+	countLast7Days: number;
+	daysSinceLastEaten: number | null;
+}
+
 // days: 'everyday' | number[] where 0=Mon…6=Sun
 export interface Medicine {
 	id: string;
