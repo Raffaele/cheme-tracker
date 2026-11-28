@@ -8,7 +8,7 @@
 	let activeSubTab = $state<HistorySubTab>('daily');
 
 	const hasAnyHistory = $derived(
-		tracker.recentHistory.some((l) => l.waterMl > 0 || l.isBowelMovementRecorded)
+		tracker.recentHistory.some((l) => l.waterMl > 0 || l.isBowelMovementRecorded || l.isEarlyHotWaterRecorded)
 	);
 
 	function formatHistoryDate(dateStr: string): { day: string; weekday: string } {
@@ -106,11 +106,11 @@
 				{i18n.t('history_title')}
 			</h2>
 			<div class="mt-4 space-y-1">
-				{#each tracker.recentHistory.filter((l) => l.waterMl > 0 || l.isBowelMovementRecorded) as log (log.date)}
+				{#each tracker.recentHistory.filter((l) => l.waterMl > 0 || l.isBowelMovementRecorded || l.isEarlyHotWaterRecorded) as log (log.date)}
 					{@const dateInfo = formatHistoryDate(log.date)}
 					{@const pct = Math.min(100, Math.round((log.waterMl / tracker.waterGoalMl) * 100))}
 					<div class="flex items-center gap-3 rounded-xl px-3 py-2.5 hover:bg-slate-50 transition-colors motion-reduce:transition-none">
-						<div class="w-20 shrink-0">
+						<div class="w-14 shrink-0">
 							<p class="text-xs font-medium capitalize text-slate-700">{dateInfo.weekday}</p>
 							<p class="text-xs text-slate-600">{dateInfo.day}</p>
 						</div>
@@ -140,6 +140,13 @@
 								<span aria-label={i18n.t('bowel_label')} title={i18n.t('bowel_label')} class="text-base">🌿</span>
 							{:else}
 								<span aria-hidden="true" class="text-base opacity-20">🌿</span>
+							{/if}
+						</div>
+						<div class="shrink-0 w-8 text-center">
+							{#if log.isEarlyHotWaterRecorded}
+								<span aria-label="{i18n.t('hot_water_label')} — {i18n.t('hot_water_hint')}" title="{i18n.t('hot_water_label')} — {i18n.t('hot_water_hint')}" class="text-base">☕</span>
+							{:else}
+								<span aria-hidden="true" class="text-base opacity-20">☕</span>
 							{/if}
 						</div>
 					</div>

@@ -42,6 +42,8 @@ export default {
 
 	bowel_label: 'Stuhlgang',
 	bowel_hint: 'Das heutige Ereignis aufzeichnen',
+	hot_water_label: 'Heißes Wasser',
+	hot_water_hint: 'Am frühen Morgen',
 
 	appointments_title: 'Bevorstehende Termine',
 	appointments_empty: 'Keine Termine geplant',

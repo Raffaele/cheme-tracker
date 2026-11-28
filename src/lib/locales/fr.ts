@@ -42,6 +42,8 @@ export default {
 
 	bowel_label: 'Selles',
 	bowel_hint: "Enregistrer l'événement du jour",
+	hot_water_label: 'Eau chaude',
+	hot_water_hint: 'Tôt le matin',
 
 	appointments_title: 'Prochains rendez-vous',
 	appointments_empty: 'Aucun rendez-vous programmé',

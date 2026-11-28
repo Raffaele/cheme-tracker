@@ -42,6 +42,8 @@ export default {
 
 	bowel_label: 'Deposición',
 	bowel_hint: 'Registra el evento del día',
+	hot_water_label: 'Agua caliente',
+	hot_water_hint: 'Por la mañana temprano',
 
 	appointments_title: 'Próximas citas',
 	appointments_empty: 'No hay citas programadas',

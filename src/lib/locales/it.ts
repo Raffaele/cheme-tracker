@@ -49,6 +49,8 @@ export default {
 	// Bowel movement
 	bowel_label: 'Evacuazione',
 	bowel_hint: "Registra l'evento del giorno",
+	hot_water_label: 'Acqua calda',
+	hot_water_hint: 'Al mattino presto',
 
 	// Appointments
 	appointments_title: 'Prossimi appuntamenti',

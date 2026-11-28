@@ -422,6 +422,26 @@
 			<span class="inline-block h-6 w-6 transform rounded-full bg-white shadow transition-transform duration-200 motion-reduce:transition-none {tracker.todayLog.isBowelMovementRecorded ? 'translate-x-7' : 'translate-x-1'}"></span>
 		</button>
 	</div>
+
+	<!-- Early morning hot water -->
+	<div class="mt-5 flex items-center justify-between">
+		<div class="flex items-center gap-2">
+			<span aria-hidden="true" class="text-xl">☕</span>
+			<div>
+				<p class="text-sm font-medium text-slate-800">{i18n.t('hot_water_label')}</p>
+				<p class="text-xs text-slate-600">{i18n.t('hot_water_hint')}</p>
+			</div>
+		</div>
+		<button
+			onclick={() => tracker.toggleEarlyHotWater()}
+			class="relative inline-flex h-8 w-14 items-center rounded-full transition-colors duration-200 motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 {tracker.todayLog.isEarlyHotWaterRecorded ? 'bg-emerald-500' : 'bg-slate-300'}"
+			role="switch"
+			aria-checked={tracker.todayLog.isEarlyHotWaterRecorded ?? false}
+			aria-label="{i18n.t('hot_water_label')} — {i18n.t('hot_water_hint')}"
+		>
+			<span class="inline-block h-6 w-6 transform rounded-full bg-white shadow transition-transform duration-200 motion-reduce:transition-none {tracker.todayLog.isEarlyHotWaterRecorded ? 'translate-x-7' : 'translate-x-1'}"></span>
+		</button>
+	</div>
 </div>
 
 <!-- Appointments -->

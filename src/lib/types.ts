@@ -2,6 +2,7 @@ export interface DayLog {
 	date: string; // YYYY-MM-DD
 	waterMl: number;
 	isBowelMovementRecorded: boolean;
+	isEarlyHotWaterRecorded?: boolean; // missing in logs saved by earlier versions
 }
 
 export interface Appointment {

@@ -247,6 +247,12 @@ function createTracker() {
 		saveData(data);
 	}
 
+	function toggleEarlyHotWater(): void {
+		const log = todayLog();
+		data.logs[todayString] = { ...log, isEarlyHotWaterRecorded: !log.isEarlyHotWaterRecorded };
+		saveData(data);
+	}
+
 	function setWaterGoal(ml: number): void {
 		if (ml > 0) {
 			data.waterGoalMl = ml;
@@ -431,6 +437,7 @@ function createTracker() {
 		setWaterGoal,
 		toggleWaterButton,
 		toggleBowelMovement,
+		toggleEarlyHotWater,
 		addAppointment,
 		removeAppointment,
 		get medicines() {

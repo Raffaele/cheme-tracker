@@ -42,6 +42,8 @@ export default {
 
 	bowel_label: 'Bowel movement',
 	bowel_hint: 'Record today\'s event',
+	hot_water_label: 'Hot water',
+	hot_water_hint: 'Early morning',
 
 	appointments_title: 'Upcoming appointments',
 	appointments_empty: 'No appointments scheduled',
