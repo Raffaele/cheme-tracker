@@ -7,7 +7,8 @@ export default {
 	setup_description: 'Geben Sie das Startdatum des aktuellen Zyklus ein, um das Tracking zu beginnen.',
 	setup_start: 'Starten',
 
-	cycle_day_label: 'Zyklustag',
+	cycle_day_label: 'Tage',
+	weeks_since_infusion_label: 'Wochen',
 	cycle_start: 'Beginn',
 	cycle_end: 'Tag {days}',
 	cycle_inactive: 'Zyklus abgeschlossen oder inaktiv',
@@ -16,15 +17,6 @@ export default {
 	cycle_restart_day28: 'Ab Tag {days} neu starten',
 	cycle_restart_manual: 'Datum manuell eingeben',
 	cycle_restart_confirm: 'Bestätigen',
-
-	phase_1_label: 'Phase 1',
-	phase_1_desc: 'Übelkeit',
-	phase_2_label: 'Phase 2',
-	phase_2_desc: 'Nadir',
-	phase_3_label: 'Phase 3',
-	phase_3_desc: 'Erholung',
-	phase_4_label: 'Phase 4',
-	phase_4_desc: 'Stabilisierung',
 
 	daily_log_title: 'Heutige Aufzeichnung',
 
@@ -150,7 +142,7 @@ export default {
 	settings_cycle_save: 'Datum speichern',
 	settings_cycle_saved: 'Datum aktualisiert',
 	settings_cycle_length_title: 'Zyklusdauer',
-	settings_cycle_length_description: 'Wählen Sie, wie viele Tage der Zyklus dauert. Phase 4 erstreckt sich bis zum Ende des Zyklus.',
+	settings_cycle_length_description: 'Wählen Sie, wie viele Tage der Zyklus dauert.',
 	cycle_length_days_suffix: 'Tage',
 
 	// Weight

@@ -7,7 +7,8 @@ export default {
 	setup_description: 'Entrez la date de début du cycle en cours pour commencer le suivi.',
 	setup_start: 'Commencer',
 
-	cycle_day_label: 'Jour du cycle',
+	cycle_day_label: 'Jours',
+	weeks_since_infusion_label: 'Semaines',
 	cycle_start: 'Début',
 	cycle_end: 'Jour {days}',
 	cycle_inactive: 'Cycle terminé ou inactif',
@@ -16,15 +17,6 @@ export default {
 	cycle_restart_day28: 'Recommencer à partir du jour {days}',
 	cycle_restart_manual: 'Saisir la date manuellement',
 	cycle_restart_confirm: 'Confirmer',
-
-	phase_1_label: 'Phase 1',
-	phase_1_desc: 'Nausées',
-	phase_2_label: 'Phase 2',
-	phase_2_desc: 'Nadir',
-	phase_3_label: 'Phase 3',
-	phase_3_desc: 'Reprise',
-	phase_4_label: 'Phase 4',
-	phase_4_desc: 'Stabilisation',
 
 	daily_log_title: "Enregistrement d'aujourd'hui",
 
@@ -150,7 +142,7 @@ export default {
 	settings_cycle_save: 'Enregistrer la date',
 	settings_cycle_saved: 'Date mise à jour',
 	settings_cycle_length_title: 'Durée du cycle',
-	settings_cycle_length_description: 'Choisissez le nombre de jours du cycle. La phase 4 s\'étend jusqu\'à la fin du cycle.',
+	settings_cycle_length_description: 'Choisissez le nombre de jours du cycle.',
 	cycle_length_days_suffix: 'jours',
 
 	// Weight

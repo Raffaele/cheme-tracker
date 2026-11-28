@@ -66,14 +66,3 @@ export interface TrackerData {
 	trackedFoods: TrackedFood[];
 	foodConsumptionLog: Record<string, string[]>; // date (YYYY-MM-DD) → tracked food ids eaten that day
 }
-
-export type CyclePhase = 1 | 2 | 3 | 4;
-
-export interface PhaseInfo {
-	phase: CyclePhase;
-	label: string;
-	description: string;
-	colorClass: string;
-	bgClass: string;
-	days: [number, number];
-}

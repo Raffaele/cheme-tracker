@@ -291,15 +291,14 @@
 	</div>
 {:else}
 	<!-- Cycle Status Card -->
-	{@const phase = tracker.currentPhase}
-	<div class="rounded-2xl bg-white p-6 shadow-sm border {phase?.bgClass ?? 'border-slate-200'}">
-		<div class="flex items-start justify-between">
+	<div class="rounded-2xl bg-white p-6 shadow-sm border border-slate-200">
+		<div class="flex items-start justify-between gap-4">
 			<div>
 				<p class="text-xs font-medium uppercase tracking-widest text-slate-600">
 					{i18n.t('cycle_day_label')}
 				</p>
 				{#if tracker.cycleDay}
-					<div class="mt-1 flex items-baseline gap-2">
+					<div class="mt-1 flex items-baseline gap-2 whitespace-nowrap">
 						<span class="text-5xl font-bold text-slate-900">{tracker.cycleDay}</span>
 						<span class="text-lg text-slate-600">/ {tracker.cycleDays}</span>
 					</div>
@@ -307,9 +306,15 @@
 					<p class="mt-2 text-sm text-slate-600">{i18n.t('cycle_inactive')}</p>
 				{/if}
 			</div>
-			{#if phase}
-				<div class="rounded-xl px-3 py-1.5 text-xs font-semibold {phase.colorClass} {phase.bgClass} border">
-					{phase.label} · {phase.description}
+			{#if tracker.weeksSinceInfusion !== null}
+				<div class="text-right">
+					<p class="text-xs font-medium uppercase tracking-widest text-slate-600">
+						{i18n.t('weeks_since_infusion_label')}
+					</p>
+					<div class="mt-1 flex items-baseline justify-end gap-2 whitespace-nowrap">
+						<span class="text-5xl font-bold text-slate-900">{tracker.weeksSinceInfusion}</span>
+						<span class="text-lg text-slate-600">/ {tracker.cycleDays / 7}</span>
+					</div>
 				</div>
 			{/if}
 		</div>
@@ -333,17 +338,6 @@
 					style="width: {tracker.cycleProgress}%"
 				></div>
 			</div>
-		</div>
-
-		<div class="mt-4 flex gap-1" aria-hidden="true">
-			{#each [1, 2, 3, 4] as p (p)}
-				{@const info = tracker.getPhaseInfo(p as 1 | 2 | 3 | 4)}
-				{@const isActive = tracker.currentPhase?.phase === p}
-				<div class="flex-1">
-					<div class="h-1.5 rounded-full {isActive ? 'bg-blue-400' : 'bg-slate-200'} transition-colors motion-reduce:transition-none"></div>
-					<p class="mt-1 text-center text-[10px] text-slate-600">{info.label}</p>
-				</div>
-			{/each}
 		</div>
 	</div>
 {/if}

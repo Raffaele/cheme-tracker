@@ -10,7 +10,8 @@ export default {
 	setup_start: 'Inizia',
 
 	// Cycle card
-	cycle_day_label: 'Giorno del ciclo',
+	cycle_day_label: 'Giorni',
+	weeks_since_infusion_label: 'Settimane',
 	cycle_start: 'Inizio',
 	cycle_end: 'Giorno {days}',
 	cycle_inactive: 'Ciclo completato o non attivo',
@@ -19,16 +20,6 @@ export default {
 	cycle_restart_day28: 'Ricomincia dal giorno {days}',
 	cycle_restart_manual: 'Inserisci data manualmente',
 	cycle_restart_confirm: 'Conferma',
-
-	// Phases
-	phase_1_label: 'Fase 1',
-	phase_1_desc: 'Nausea',
-	phase_2_label: 'Fase 2',
-	phase_2_desc: 'Nadir',
-	phase_3_label: 'Fase 3',
-	phase_3_desc: 'Ripresa',
-	phase_4_label: 'Fase 4',
-	phase_4_desc: 'Stabilizzazione',
 
 	// Daily log
 	daily_log_title: 'Registrazione di oggi',
@@ -161,7 +152,7 @@ export default {
 	settings_cycle_save: 'Salva data',
 	settings_cycle_saved: 'Data aggiornata',
 	settings_cycle_length_title: 'Durata del ciclo',
-	settings_cycle_length_description: 'Scegli quanti giorni dura il ciclo. La fase 4 si estende fino alla fine del ciclo.',
+	settings_cycle_length_description: 'Scegli quanti giorni dura il ciclo.',
 	cycle_length_days_suffix: 'giorni',
 
 	// Weight

@@ -2,9 +2,7 @@ import type {
 	TrackerData,
 	DayLog,
 	Appointment,
-	CyclePhase,
 	CycleLength,
-	PhaseInfo,
 	WaterButton,
 	WaterButtonId,
 	FoodItem,
@@ -16,17 +14,6 @@ import { i18n } from './i18n.svelte.js';
 const STORAGE_KEY = 'chemo-tracker-data';
 const DEFAULT_WATER_GOAL_ML = 2000;
 const DEFAULT_CYCLE_LENGTH: CycleLength = 28;
-
-function getPhaseStyle(
-	cycleLengthDays: number
-): Record<CyclePhase, Pick<PhaseInfo, 'phase' | 'colorClass' | 'bgClass' | 'days'>> {
-	return {
-		1: { phase: 1, colorClass: 'text-rose-600', bgClass: 'bg-rose-50 border-rose-200', days: [1, 4] },
-		2: { phase: 2, colorClass: 'text-amber-600', bgClass: 'bg-amber-50 border-amber-200', days: [5, 10] },
-		3: { phase: 3, colorClass: 'text-emerald-600', bgClass: 'bg-emerald-50 border-emerald-200', days: [11, 17] },
-		4: { phase: 4, colorClass: 'text-blue-600', bgClass: 'bg-blue-50 border-blue-200', days: [18, cycleLengthDays] }
-	};
-}
 
 const WATER_BUTTON_BASE: Array<Pick<WaterButton, 'id' | 'ml' | 'emoji'>> = [
 	{ id: 'glass', ml: 250, emoji: '🥛' },
@@ -45,13 +32,6 @@ function getAllWaterButtons(): WaterButton[] {
 }
 
 const DEFAULT_WATER_BUTTONS: WaterButtonId[] = ['glass'];
-
-function getPhaseForDay(cycleDay: number): CyclePhase {
-	if (cycleDay <= 4) return 1;
-	if (cycleDay <= 10) return 2;
-	if (cycleDay <= 17) return 3;
-	return 4;
-}
 
 function toDateString(date: Date): string {
 	const y = date.getFullYear();
@@ -123,24 +103,16 @@ function createTracker() {
 		return diffDays;
 	});
 
+	// The cycle start date is the date of the last infusion
+	const weeksSinceInfusion = $derived((): number | null => {
+		const diffDays = cycleDaysElapsed();
+		if (diffDays === null || diffDays < 0) return null;
+		return Math.floor(diffDays / 7);
+	});
+
 	const isCycleFinished = $derived((): boolean => {
 		const diffDays = cycleDaysElapsed();
 		return diffDays !== null && diffDays >= data.cycleLengthDays;
-	});
-
-	function getPhaseInfo(phase: CyclePhase): PhaseInfo {
-		const { t } = i18n;
-		return {
-			...getPhaseStyle(data.cycleLengthDays)[phase],
-			label: t(`phase_${phase}_label` as Parameters<typeof t>[0]),
-			description: t(`phase_${phase}_desc` as Parameters<typeof t>[0])
-		};
-	}
-
-	const currentPhase = $derived((): PhaseInfo | null => {
-		const day = cycleDay();
-		if (!day) return null;
-		return getPhaseInfo(getPhaseForDay(day));
 	});
 
 	const cycleProgress = $derived((): number => {
@@ -408,11 +380,11 @@ function createTracker() {
 		get cycleDay() {
 			return cycleDay();
 		},
+		get weeksSinceInfusion() {
+			return weeksSinceInfusion();
+		},
 		get isCycleFinished() {
 			return isCycleFinished();
-		},
-		get currentPhase() {
-			return currentPhase();
 		},
 		get cycleProgress() {
 			return cycleProgress();
@@ -452,10 +424,6 @@ function createTracker() {
 		get allWaterButtons() {
 			return allWaterButtons();
 		},
-		get phaseInfo() {
-			return getPhaseStyle(data.cycleLengthDays);
-		},
-		getPhaseInfo,
 		setCycleStartDate,
 		setCycleLength,
 		restartCycleAtCycleEnd,

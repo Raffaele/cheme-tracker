@@ -10,11 +10,7 @@
 ## Core Business Logic & Rules
 
 1. **Cycle Tracking:** The cycle lasts exactly 28 days (1 to 28).
-2. **Cycle Phases:** Calculate the phase dynamically based on the current day:
-   - **Phase 1:** Days 1–4
-   - **Phase 2:** Days 5–10
-   - **Phase 3:** Days 11–17
-   - **Phase 4:** Days 18–28
+2. **Weeks Since Last Infusion:** Show the completed weeks since the last infusion (the cycle start date).
 3. **Daily Tracking Features:**
    - **Water Intake:** Track the amount of water drunk each day (in ml or cups).
    - **Bowel Movement:** A simple toggle/log to record days with bowel movements.
