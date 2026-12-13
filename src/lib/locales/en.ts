@@ -63,6 +63,7 @@ export default {
 	food_name_input: 'Food name',
 	food_days_input: 'Days until expiry',
 	food_save: 'Add food',
+	food_add_modal_title: 'Add food',
 	food_remove_aria: 'Remove food',
 	food_expires: 'By',
 	food_remove_confirm_title: 'Remove this food?',

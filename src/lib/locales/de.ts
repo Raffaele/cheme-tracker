@@ -63,6 +63,7 @@ export default {
 	food_name_input: 'Name des Lebensmittels',
 	food_days_input: 'Tage bis zum Ablauf',
 	food_save: 'Lebensmittel hinzufügen',
+	food_add_modal_title: 'Lebensmittel hinzufügen',
 	food_remove_aria: 'Lebensmittel entfernen',
 	food_expires: 'Bis zum',
 	food_remove_confirm_title: 'Dieses Lebensmittel entfernen?',

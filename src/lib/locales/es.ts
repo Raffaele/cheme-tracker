@@ -63,6 +63,7 @@ export default {
 	food_name_input: 'Nombre del alimento',
 	food_days_input: 'Días hasta la caducidad',
 	food_save: 'Añadir alimento',
+	food_add_modal_title: 'Añadir alimento',
 	food_remove_aria: 'Eliminar alimento',
 	food_expires: 'Antes del',
 	food_remove_confirm_title: '¿Eliminar este alimento?',
