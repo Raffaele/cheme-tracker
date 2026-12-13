@@ -280,6 +280,13 @@ function createTracker() {
 		saveData(data);
 	}
 
+	function updateFood(id: string, name: string, daysUntilExpiry: number): void {
+		const todayMs = new Date(todayString).getTime();
+		const consumeBy = toDateString(new Date(todayMs + (daysUntilExpiry - 1) * 1000 * 60 * 60 * 24));
+		data.foods = data.foods.map((f) => (f.id === id ? { ...f, name, consumeBy } : f));
+		saveData(data);
+	}
+
 	function removeFood(id: string): void {
 		data.foods = data.foods.filter((f) => f.id !== id);
 		saveData(data);
@@ -423,6 +430,7 @@ function createTracker() {
 			return foodsDueToday();
 		},
 		addFood,
+		updateFood,
 		removeFood,
 		get daysSinceLastBowelMovement() {
 			return daysSinceLastBowelMovement();

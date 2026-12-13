@@ -32,12 +32,32 @@
 	}
 
 	let showFoodForm = $state(false);
+	let foodBeingEdited = $state<FoodItem | null>(null);
 	let foodPendingRemoval = $state<FoodItem | null>(null);
 	let removalTriggerEl: HTMLElement | null = null;
 
-	function submitFood(name: string, days: number) {
-		tracker.addFood(name, days);
+	function daysUntil(consumeBy: string): number {
+		const todayMs = new Date(todayDateString()).getTime();
+		const consumeByMs = new Date(consumeBy).getTime();
+		return Math.round((consumeByMs - todayMs) / (1000 * 60 * 60 * 24)) + 1;
+	}
+
+	function requestEditFood(food: FoodItem) {
+		foodBeingEdited = food;
+	}
+
+	function closeFoodForm() {
 		showFoodForm = false;
+		foodBeingEdited = null;
+	}
+
+	function submitFood(name: string, days: number) {
+		if (foodBeingEdited) {
+			tracker.updateFood(foodBeingEdited.id, name, days);
+		} else {
+			tracker.addFood(name, days);
+		}
+		closeFoodForm();
 	}
 
 	function requestRemoveFood(food: FoodItem, event: MouseEvent) {
@@ -120,6 +140,13 @@
 							</p>
 						</div>
 						<button
+							onclick={() => requestEditFood(food)}
+							class="text-slate-400 hover:text-blue-600 transition-colors motion-reduce:transition-none text-base leading-none shrink-0 min-h-[44px] min-w-[44px] flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1 rounded"
+							aria-label="{i18n.t('food_edit_aria')}: {food.name}"
+						>
+							<span aria-hidden="true">✏️</span>
+						</button>
+						<button
 							onclick={(event) => requestRemoveFood(food, event)}
 							class="text-slate-400 hover:text-rose-600 transition-colors motion-reduce:transition-none text-lg leading-none shrink-0 min-h-[44px] min-w-[44px] flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1 rounded"
 							aria-label="{i18n.t('food_remove_aria')}: {food.name}"
@@ -198,6 +225,11 @@
 	<FoodSummaryModal summary={tracker.foodSummary} onClose={() => (showSummaryModal = false)} />
 {/if}
 
-{#if showFoodForm}
-	<AddFoodModal onSave={submitFood} onCancel={() => (showFoodForm = false)} />
+{#if showFoodForm || foodBeingEdited}
+	<AddFoodModal
+		initialName={foodBeingEdited?.name ?? ''}
+		initialDays={foodBeingEdited ? daysUntil(foodBeingEdited.consumeBy) : 1}
+		onSave={submitFood}
+		onCancel={closeFoodForm}
+	/>
 {/if}
